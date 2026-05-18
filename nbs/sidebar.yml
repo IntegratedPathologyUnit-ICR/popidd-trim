@@ -2,4 +2,9 @@ website:
   sidebar:
     contents:
       - index.ipynb
-      - 00_core.ipynb
+      - section: api
+        contents:
+          - api/00_tissue.ipynb
+      - section: examples
+        contents:
+          - examples/skimage.ipynb
