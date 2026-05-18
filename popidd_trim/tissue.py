@@ -5,6 +5,16 @@
 # %% auto #0
 __all__ = ['BrightfieldSegmenter', 'say_hello']
 
+# %% ../nbs/api/00_tissue.ipynb #a748bbc2
+import logging
+from typing import Literal
+
+import numpy
+
+from skimage.color import rgb2hed
+from skimage.filters import threshold_otsu
+from skimage.segmentation import felzenszwalb
+
 # %% ../nbs/api/00_tissue.ipynb #87671873
 class BrightfieldSegmenter:
     """Segment brightfield histopathology images using multiple methods.
@@ -45,6 +55,7 @@ class BrightfieldSegmenter:
             log_level (int, optional): Logging level for this instance.
                 Default is logging.INFO.
         """
+        import logging
         self.logger = logging.getLogger(__name__)
         self.logger.setLevel(log_level)
 
