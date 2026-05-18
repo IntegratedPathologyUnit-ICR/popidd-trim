@@ -5,5 +5,5 @@ d = { 'settings': { 'branch': 'main',
                 'doc_host': 'https://IntegratedPathologyUnit-ICR.github.io',
                 'git_url': 'https://github.com/IntegratedPathologyUnit-ICR/popidd-trim',
                 'lib_path': 'popidd_trim'},
-  'syms': { 'popidd_trim.core': {'popidd_trim.core.foo': ('core.html#foo', 'popidd_trim/core.py')},
-            'popidd_trim.segment': {'popidd_trim.segment.foo': ('core.html#foo', 'popidd_trim/segment.py')}}}
+  'syms': { 'popidd_trim.segment': { 'popidd_trim.segment.foo': ('api/core.html#foo', 'popidd_trim/segment.py'),
+                                     'popidd_trim.segment.say_hello': ('api/core.html#say_hello', 'popidd_trim/segment.py')}}}

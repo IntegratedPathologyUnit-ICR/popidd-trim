@@ -6,11 +6,11 @@ build-backend = "setuptools.build_meta"
 name = "popidd-trim"
 version = "0.1.0"
 keywords = [
-  "histopathology", "digital pathology", "image analysis", "segmentation",
-  "tissue", "brightfield", "H&E", "H-DAB"]
+    "histopathology", "digital pathology", "image analysis", "segmentation",
+    "tissue", "brightfield", "H&E", "H-DAB"]
 readme = "README.md"
 authors = [
-  {name = "Ferran", email = "fercr@tuta.io"}
+    {name = "Ferran", email = "fercr@tuta.io"}
 ]
 license = {text = "Apache-2.0"}
 requires-python = ">=3.11"
@@ -25,6 +25,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "coverage>=7.14.0",
     "ipykernel>=7.2.0",
     "nbdev>=3.0.15",
     "pre-commit>=4.6.0",
@@ -47,3 +48,18 @@ version = {attr = "popidd_trim.__version__"}
 include = ["popidd_trim"]
 
 [tool.nbdev]
+
+
+[tool.coverage.run]
+source = ["popidd_trim"]
+branch = true
+omit = [
+    "*/__init__.py",    "*/_modidx.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.coverage.xml]
+output = "coverage.xml"
