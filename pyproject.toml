@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "popidd-trim"
 version = "0.1.0"
@@ -10,9 +14,36 @@ authors = [
 ]
 license = {text = "Apache-2.0"}
 requires-python = ">=3.11"
-dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = [
+    "numpy>=2.4.5",
+    "scikit-image>=0.26.0",
+]
 
 [dependency-groups]
 dev = [
-"nbdev>=3.0.15",
+    "ipykernel>=7.2.0",
+    "nbdev>=3.0.15",
+    "pre-commit>=4.6.0",
 ]
+examples = [
+    "pooch>=1.9.0",
+]
+
+[project.urls]
+Repository = "https://github.com/IntegratedPathologyUnit-ICR/popidd-trim"
+Documentation = "https://IntegratedPathologyUnit-ICR.github.io/popidd-trim/"
+
+[project.entry-points.nbdev]
+popidd_trim = "popidd_trim._modidx:d"
+
+[tool.setuptools.dynamic]
+version = {attr = "popidd_trim.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["popidd_trim"]
+
+[tool.nbdev]
