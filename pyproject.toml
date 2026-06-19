@@ -48,8 +48,7 @@ version = {attr = "popidd_trim.__version__"}
 include = ["popidd_trim"]
 
 [tool.nbdev]
-doc_path = "nbs"
-lib_path = "popidd_trim"
+
 
 [tool.coverage.run]
 source = ["popidd_trim"]
