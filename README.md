@@ -17,6 +17,7 @@ development.
     - `$ uv sync --all-groups`
 2.  Make changes to notebooks in the nbs/ directory
 3.  Compile changes to the package:
+    - `$ uv run nbdev_export`
     - `$ uv run nbdev_prepare`
     - Explicit tests and coverage reports may be run with
       `$ uv run coverage run -m nbdev.test --n_workers 0` and
