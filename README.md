@@ -8,21 +8,19 @@ documentation.
 
 ## Developer Guide
 
-If you are new to using `nbdev` here are some useful pointers to get you
-started.
+This project uses `uv` for dependency management and `nbdev` for
+development.
 
 ### Install popidd_trim in Development mode
 
-``` sh
-# make sure popidd_trim package is installed in development mode
-$ pip install -e .
-
-# make changes under nbs/ directory
-# ...
-
-# compile to have changes apply to popidd_trim
-$ nbdev_prepare
-```
+1.  Install all dependencies including dev tools
+    - `$ uv sync --all-groups`
+2.  Make changes to notebooks in the nbs/ directory
+3.  Compile changes to the package:
+    - `$ uv run nbdev_prepare`
+    - Explicit tests and coverage reports may be run with
+      `$ uv run coverage run -m nbdev.test --n_workers 0` and
+      `uv run coverage report`
 
 ## Usage
 
@@ -33,13 +31,6 @@ Install latest from the GitHub
 
 ``` sh
 $ pip install git+https://github.com/IntegratedPathologyUnit-ICR/popidd-trim.git
-```
-
-or from
-[conda](https://anaconda.org/IntegratedPathologyUnit-ICR/popidd-trim)
-
-``` sh
-$ conda install -c IntegratedPathologyUnit-ICR popidd_trim
 ```
 
 or from [pypi](https://pypi.org/project/popidd-trim/)
@@ -54,8 +45,7 @@ Documentation can be found hosted on this GitHub
 [repository](https://github.com/IntegratedPathologyUnit-ICR/popidd-trim)’s
 [pages](https://IntegratedPathologyUnit-ICR.github.io/popidd-trim/).
 Additionally you can find package manager specific guidelines on
-[conda](https://anaconda.org/IntegratedPathologyUnit-ICR/popidd-trim)
-and [pypi](https://pypi.org/project/popidd-trim/) respectively.
+[pypi](https://pypi.org/project/popidd-trim/) respectively.
 
 ## How to use
 
@@ -66,3 +56,7 @@ Fill me in please! Don’t forget code examples:
 ```
 
     2
+
+### Examples
+
+For detailed usage examples, see [Examples](examples/skimage.ipynb).

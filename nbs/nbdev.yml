@@ -1,5 +1,5 @@
 project:
-  output-dir: _docs
+  output-dir: nbs
 
 website:
   title: "popidd-trim"
