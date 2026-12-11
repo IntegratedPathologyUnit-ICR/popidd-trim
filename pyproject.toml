@@ -1,19 +1,19 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "popidd-trim"
-version = "0.1.0"
+dynamic = ["version"]  # read from popidd_trim/__init__.py (bump with `uv run nbdev-bump-version`)
+description = "Fast, robust tissue segmentation for brightfield histopathology images (H&E and H-DAB)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{name = "Ferran", email = "fercr@tuta.io"}]
 keywords = [
     "histopathology", "digital pathology", "image analysis", "segmentation",
-    "tissue", "brightfield", "H&E", "H-DAB"]
-readme = "README.md"
-authors = [
-    {name = "Ferran", email = "fercr@tuta.io"}
+    "tissue", "brightfield", "H&E", "H-DAB",
 ]
-license = {text = "Apache-2.0"}
-requires-python = ">=3.11"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -23,22 +23,13 @@ dependencies = [
     "scikit-image>=0.26.0",
 ]
 
-[dependency-groups]
-dev = [
-    "coverage>=7.14.0",
-    "ipykernel>=7.2.0",
-    "nbdev>=3.0.15",
-    "pre-commit>=4.6.0",
-]
-examples = [
-    "pooch>=1.9.0",
-]
-
 [project.urls]
+# nbdev derives git_url, user/repo and the docs host from these two entries.
 Repository = "https://github.com/IntegratedPathologyUnit-ICR/popidd-trim"
 Documentation = "https://IntegratedPathologyUnit-ICR.github.io/popidd-trim/"
 
 [project.entry-points.nbdev]
+# Lets nbdev (and other nbdev projects) resolve doc links to this package's symbols.
 popidd_trim = "popidd_trim._modidx:d"
 
 [tool.setuptools.dynamic]
@@ -47,19 +38,44 @@ version = {attr = "popidd_trim.__version__"}
 [tool.setuptools.packages.find]
 include = ["popidd_trim"]
 
-[tool.nbdev]
+[dependency-groups]
+dev = [
+    "nbdev[exec]>=3.3.38",
+    "ipykernel>=7.2.0",
+    "coverage>=7.14.0",
+    "pre-commit>=4.6.0",
+    "ruff>=0.15",
+]
+# Needed to run nbs/examples (downloads sample images); installed by default, see below.
+examples = [
+    "pooch>=1.9.0",
+]
 
+[tool.uv]
+# `uv sync` installs these groups by default, so notebooks, tests and CI all get the example data loader.
+default-groups = ["dev", "examples"]
+
+[tool.nbdev]
+# nbdev 3 reads its settings here; project metadata comes from [project] above.
+# Defaults: nbs_path = "nbs", doc_path = "_docs", recursive = true, tst_flags = "notest",
+# readme_nb = "index.ipynb". Only add keys you need to change.
+
+[tool.ruff]
+line-length = 120
+extend-include = ["*.ipynb"]
+
+[tool.ruff.lint]
+# Errors only (pyflakes + pycodestyle errors), pinned because ruff's default set changes across versions.
+select = ["E4", "E7", "E9", "F"]
+# nbdev idioms: star imports (`from nbdev.showdoc import *`), one-line statements
+# (`import nbdev; nbdev.nbdev_export()`) and redefinitions across notebook cells.
+ignore = ["E402", "E701", "E702", "E731", "F403", "F405", "F811"]
 
 [tool.coverage.run]
 source = ["popidd_trim"]
 branch = true
-omit = [
-    "*/__init__.py",    "*/_modidx.py",
-]
+omit = ["*/_modidx.py"]
 
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
-
-[tool.coverage.xml]
-output = "coverage.xml"

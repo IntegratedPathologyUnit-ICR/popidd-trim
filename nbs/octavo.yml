@@ -1,0 +1,11 @@
+math: dollars
+title: popidd-trim
+site-url: https://IntegratedPathologyUnit-ICR.github.io/popidd-trim
+description: Fast, robust tissue segmentation for brightfield histopathology images (H&E and H-DAB)
+open-graph: true
+twitter-card: true
+toc: true
+tools:
+- icon: github
+  href: https://github.com/IntegratedPathologyUnit-ICR/popidd-trim
+  label: GitHub
