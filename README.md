@@ -57,3 +57,5 @@ Fill me in please! Don't forget code examples:
 ### Examples
 
 For detailed usage examples, see [Examples](https://IntegratedPathologyUnit-ICR.github.io/popidd-trim/examples/skimage.html).
+
+For tests of artefact rejection (pen marks, scanner artefacts) on the public example slides of Schreiber et al. (2024), and a comparison with their H&amp;E Otsu thresholding, see [Artefact rejection](https://IntegratedPathologyUnit-ICR.github.io/popidd-trim/validation/artefact_rejection.html).

@@ -48,12 +48,15 @@ dev = [
 ]
 # Needed to run nbs/examples (downloads sample images); installed by default, see below.
 examples = [
+    "matplotlib>=3.9",
     "pooch>=1.9.0",
 ]
 
 [tool.uv]
 # `uv sync` installs these groups by default, so notebooks, tests and CI all get the example data loader.
 default-groups = ["dev", "examples"]
+# Rebuild the package metadata when the version in __init__.py changes (it is the single source of truth).
+cache-keys = [{ file = "pyproject.toml" }, { file = "popidd_trim/__init__.py" }]
 
 [tool.nbdev]
 # nbdev 3 reads its settings here; project metadata comes from [project] above.
