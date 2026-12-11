@@ -1,9 +1,0 @@
-project:
-  output-dir: _docs
-
-website:
-  title: "popidd-trim"
-  site-url: "https://IntegratedPathologyUnit-ICR.github.io/popidd-trim"
-  description: ""
-  repo-branch: main
-  repo-url: "https://github.com/IntegratedPathologyUnit-ICR/popidd-trim"
