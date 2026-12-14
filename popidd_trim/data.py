@@ -6,11 +6,21 @@ Docs: https://IntegratedPathologyUnit-ICR.github.io/popidd-trim/api/data.md"""
 
 # %% auto #0
 __all__ = ['HE_OTSU_CITATION', 'HE_OTSU_LICENCE', 'HE_OTSU_FIGURE_URL', 'HE_OTSU_FIGURE_SHA256', 'HE_OTSU_PANELS',
-           'fetch_he_otsu_panels']
+           'EPFL_DAB_CITATION', 'EPFL_DAB_LICENCE', 'EPFL_DAB_URL', 'EPFL_DAB_SHA256', 'fetch_he_otsu_panels',
+           'fetch_epfl_dab']
 
 # %% ../nbs/api/01_data.ipynb #cca0abcc
 import numpy
 from skimage import io
+
+# %% ../nbs/api/01_data.ipynb #d4de8e04
+def _retrieve(url: str, sha256: str, fname: str) -> str:
+    "Download `url` once into the popidd-trim cache, verify its SHA-256 and return the local path"
+    try:
+        import pooch
+    except ImportError as e:
+        raise ImportError("Fetching sample data needs `pooch`: `uv add pooch` or `pip install pooch`") from e
+    return pooch.retrieve(url, known_hash=f"sha256:{sha256}", fname=fname, path=pooch.os_cache("popidd-trim"), progressbar=False)
 
 # %% ../nbs/api/01_data.ipynb #72db6571
 HE_OTSU_CITATION = (
@@ -45,20 +55,27 @@ def fetch_he_otsu_panels(
 
     Needs the optional dependency `pooch` (installed by `uv sync` through the `examples` group, or `pip install pooch`).
     """
-    try:
-        import pooch
-    except ImportError as e:
-        raise ImportError("fetch_he_otsu_panels needs `pooch`: `uv add pooch` or `pip install pooch`") from e
     panels = list(HE_OTSU_PANELS) if panels is None else list(panels)
     if unknown := set(panels) - set(HE_OTSU_PANELS):
         raise KeyError(f"Unknown panel(s) {sorted(unknown)}; choose from {list(HE_OTSU_PANELS)}")
-    path = pooch.retrieve(
-        HE_OTSU_FIGURE_URL,
-        known_hash=f"sha256:{HE_OTSU_FIGURE_SHA256}",
-        fname="schreiber2024_fig3.png",
-        path=pooch.os_cache("popidd-trim"),
-        progressbar=False,
-    )
+    path = _retrieve(HE_OTSU_FIGURE_URL, HE_OTSU_FIGURE_SHA256, "schreiber2024_fig3.png")
     figure = io.imread(path)[..., :3]
     (x0, x1), m = _COLUMN, _INSET
     return {p: figure[HE_OTSU_PANELS[p][0][0] + m : HE_OTSU_PANELS[p][0][1] - m, x0 + m : x1 - m].copy() for p in panels}
+
+# %% ../nbs/api/01_data.ipynb #34d70fb0
+EPFL_DAB_CITATION = (
+    "Guiet, R. & Chiaruttini, N. Test Dataset for Whole Slide Image Registration (v0.2). Zenodo (2021). "
+    "https://doi.org/10.5281/zenodo.5675686"
+)
+EPFL_DAB_LICENCE = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+EPFL_DAB_URL = "https://zenodo.org/records/5675686/files/DAB-thumbnail.jpg?download=1"
+EPFL_DAB_SHA256 = "9fbe76f74d94f59d6c09e1f32f31ea067dbc94501df5f1731c368cc6dccd5683"
+
+# %% ../nbs/api/01_data.ipynb #00bf3714
+def fetch_epfl_dab() -> numpy.ndarray:  # RGB `uint8` image of shape (484, 848, 3)
+    """Download (once, cached) the BrdU-DAB / haematoxylin thumbnail of Guiet & Chiaruttini (2021).
+
+    Needs the optional dependency `pooch` (installed by `uv sync` through the `examples` group, or `pip install pooch`).
+    """
+    return io.imread(_retrieve(EPFL_DAB_URL, EPFL_DAB_SHA256, "epfl_biop_dab_thumbnail.jpg"))[..., :3]
