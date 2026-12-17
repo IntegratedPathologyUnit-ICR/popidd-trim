@@ -15,8 +15,18 @@ keywords = [
     "tissue", "brightfield", "H&E", "H-DAB",
 ]
 classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    # Keep in step with the CI test matrix (.github/workflows/test.yaml); the PyPI badge reads these.
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
 ]
 dependencies = [
     "numpy>=2.4.5",
@@ -27,6 +37,8 @@ dependencies = [
 # nbdev derives git_url, user/repo and the docs host from these two entries.
 Repository = "https://github.com/IntegratedPathologyUnit-ICR/popidd-trim"
 Documentation = "https://IntegratedPathologyUnit-ICR.github.io/popidd-trim/"
+Changelog = "https://github.com/IntegratedPathologyUnit-ICR/popidd-trim/releases"
+Issues = "https://github.com/IntegratedPathologyUnit-ICR/popidd-trim/issues"
 
 [project.entry-points.nbdev]
 # Lets nbdev (and other nbdev projects) resolve doc links to this package's symbols.
@@ -80,5 +92,7 @@ branch = true
 omit = ["*/_modidx.py"]
 
 [tool.coverage.report]
+# CI fails below this. Only package code called through imports counts (see the hidden tests in nbs/api/).
+fail_under = 95
 show_missing = true
 skip_covered = true
