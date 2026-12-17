@@ -10,17 +10,37 @@ __all__ = ['HE_OTSU_CITATION', 'HE_OTSU_LICENCE', 'HE_OTSU_FIGURE_URL', 'HE_OTSU
            'fetch_epfl_dab']
 
 # %% ../nbs/api/01_data.ipynb #cca0abcc
+import time
+
 import numpy
 from skimage import io
 
 # %% ../nbs/api/01_data.ipynb #d4de8e04
-def _retrieve(url: str, sha256: str, fname: str) -> str:
+def _retrieve(
+    url: str,
+    sha256: str,
+    fname: str,
+    attempts: int = 4,  # Tries before giving up; data hosts such as Zenodo are sometimes slow to respond
+    timeout: float = 120,  # Seconds to wait for the server, per try
+) -> str:
     "Download `url` once into the popidd-trim cache, verify its SHA-256 and return the local path"
     try:
         import pooch
+        import requests
     except ImportError as e:
         raise ImportError("Fetching sample data needs `pooch`: `uv add pooch` or `pip install pooch`") from e
-    return pooch.retrieve(url, known_hash=f"sha256:{sha256}", fname=fname, path=pooch.os_cache("popidd-trim"), progressbar=False)
+    downloader = pooch.HTTPDownloader(progressbar=False, timeout=timeout)
+    for attempt in range(1, attempts + 1):
+        try:
+            return pooch.retrieve(url, known_hash=f"sha256:{sha256}", fname=fname, path=pooch.os_cache("popidd-trim"),
+                                  downloader=downloader)
+        except requests.RequestException as e:
+            # Retry only what may succeed later: timeouts, dropped connections, rate limits and server errors.
+            status = getattr(e.response, "status_code", None) or 0
+            transient = isinstance(e, (requests.ConnectionError, requests.Timeout)) or status == 429 or status >= 500
+            if not transient or attempt == attempts:
+                raise
+            time.sleep(2**attempt)
 
 # %% ../nbs/api/01_data.ipynb #72db6571
 HE_OTSU_CITATION = (

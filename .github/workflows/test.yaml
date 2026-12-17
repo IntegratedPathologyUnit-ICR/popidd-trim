@@ -50,6 +50,9 @@ jobs:
         with:
           path: ~/.cache/popidd-trim
           key: sample-data-${{ hashFiles('popidd_trim/data.py') }}
+          # After data.py changes, start from the previous cache: pooch checks each file's hash and fetches only
+          # what is missing. (A branch can restore caches saved on itself or on main, not on other branches.)
+          restore-keys: sample-data-
       # --n-workers 0 runs notebooks in-process so coverage can see the package code they call.
       - run: uv run coverage run -m nbdev.test --n-workers 0
       - name: Coverage summary
