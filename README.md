@@ -63,7 +63,7 @@ uv run pre-commit install     # on commit: clean notebooks, export the library, 
 
 After editing notebooks, run `uv run nbdev-prepare` to export, test and clean them and to update this README. The documentation shows the outputs stored in the notebooks, so save them with `uv run nbdev-test --save <notebook>`, and preview the site with `uv run nbdev-preview`. For tests with coverage, run `uv run coverage run -m nbdev.test --n-workers 0` and then `uv run coverage report`.
 
-The version is set only in `popidd_trim/__init__.py`.
+The version is set only in `popidd_trim/__init__.py`. To release, bump it in a pull request with `uv run nbdev-bump-version` (`--part 1` for a minor release, `--part 0` for a major one); the pull request's "Release preview" check says whether merging will publish. Merging then publishes to PyPI, after approval of the `pypi` deployment, tags `v<version>` and creates a GitHub Release (see `.github/workflows/release.yaml`). Merges without a version bump publish nothing.
 
 ## Licence
 
