@@ -5,6 +5,9 @@ description: Fast, robust tissue segmentation for brightfield histopathology ima
 open-graph: true
 twitter-card: true
 toc: true
+css: styles.css  # POPIDD palette, shared with popidd-spot and popidd-sveil
+logo: assets/trim-mark.svg
+favicon: assets/trim-mark.svg
 tools:
 - icon: github
   href: https://github.com/IntegratedPathologyUnit-ICR/popidd-trim

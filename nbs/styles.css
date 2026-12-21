@@ -1,0 +1,14 @@
+/* POPIDD palette, shared with popidd-spot and popidd-sveil (nbs/styles.css there):
+   saffron #F4C430 header with navy #0F2F42 text, and teal #0E9594 as the accent.
+
+   The base stylesheet (AnswerUI) derives every accent shade, in light and dark mode, from --hue (an OKLCH hue)
+   and tints its greys with --neutral-hue. The teal's hue gives links of about #0B7A79 in light mode (5.2:1 on
+   white) and #3CC2C0 in dark mode (8.3:1), where the logo's #0E9594 itself would be too light for text (3.7:1). */
+:root {
+    --hue: 194;          /* teal #0E9594 */
+    --neutral-hue: 238;  /* navy #0F2F42 */
+
+    /* Header as in the SPOT app, in both light and dark mode: navy on saffron, 8.5:1 */
+    --oct-header-bg: #F4C430;
+    --oct-header-fg: #0F2F42;
+}
