@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "POPIDD's Trim: training-free tissue segmentation that rejects artefacts in brightfield slide thumbnails"
+abstract: >-
+  popidd-trim finds the tissue in low-resolution images of brightfield slides, such as whole slide image thumbnails,
+  and leaves out what is not tissue: pen marks, scanner artefacts, slide labels, out-of-focus debris and dust. It works
+  on H&E and on H-DAB immunohistochemistry, with classical image processing only (colour deconvolution, Otsu
+  thresholding and Felzenszwalb's graph-based segmentation), so it needs no GPU or model weights.
+authors:
+  - family-names: Cardoso Rodriguez
+    given-names: Ferran
+    affiliation: "The Institute of Cancer Research"
+    orcid: "https://orcid.org/0000-0002-1376-1242"
+repository-code: "https://github.com/IntegratedPathologyUnit-ICR/popidd-trim"
+url: "https://integratedpathologyunit-icr.github.io/popidd-trim/"
+license: Apache-2.0
+keywords:
+  - digital pathology
+  - histopathology
+  - tissue segmentation
+  - whole slide image
+  - brightfield
+  - immunohistochemistry
+# After the first release is archived on Zenodo, add its concept DOI ("Cite all versions"), which always resolves to
+# the latest version:
+# doi: 10.5281/zenodo.XXXXXXXX
